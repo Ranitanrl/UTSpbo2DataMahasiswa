@@ -1,4 +1,4 @@
-# UTSpbo2DataMahasiswa
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b05ad6ef-0ab3-4710-8b3a-83d150be1dd6" /># UTSpbo2DataMahasiswa
 
 - **Nama:** (isi nama Anda)
 - **NIM:** (isi NIM Anda)
@@ -7,7 +7,8 @@ Aplikasi Desktop Python GUI (Tkinter) CRUD Data Mahasiswa (NIM, Nama, Jurusan, I
 yang terhubung ke REST API PHP + MySQL (Laragon), dengan Clean Architecture.
 
 ## Screenshot
-(tempel screenshot aplikasi di sini, mis. `screenshot/app.png`)
+(<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/74546b2c-3432-473a-a499-e678c60f646a" />
+)
 
 ## Struktur Clean Architecture
 ```
