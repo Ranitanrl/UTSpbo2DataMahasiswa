@@ -1,5 +1,5 @@
-- **Nama:** (isi nama Anda)
-- **NIM:** (isi NIM Anda)
+- Nama: Ranita Nurul Fitri
+- NIM: 25110016
 
 Aplikasi Desktop Python GUI (Tkinter) CRUD Data Mahasiswa (NIM, Nama, Jurusan, IPK)
 yang terhubung ke REST API PHP + MySQL (Laragon), dengan Clean Architecture.
