@@ -1,5 +1,3 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b05ad6ef-0ab3-4710-8b3a-83d150be1dd6" /># UTSpbo2DataMahasiswa
-
 - **Nama:** (isi nama Anda)
 - **NIM:** (isi NIM Anda)
 
