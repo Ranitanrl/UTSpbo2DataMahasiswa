@@ -4,6 +4,8 @@ from tkinter import ttk, messagebox
 from app.domain.entities import Mahasiswa, RepositoryError
 from app.usecases.mahasiswa_usecases import MahasiswaUseCase, ValidationError
 
+FIELDS = [("nim", "NIM"), ("nama", "Nama"), ("jurusan", "Jurusan"), ("angkatan", "Angkatan"), ("ipk", "IPK")]
+
 
 class MahasiswaApp(tk.Tk):
     def __init__(self, usecase: MahasiswaUseCase):
@@ -11,16 +13,16 @@ class MahasiswaApp(tk.Tk):
         self.uc = usecase
         self.selected_id = None
         self.title("CRUD Data Mahasiswa - REST API")
-        self.geometry("760x520")
-        self.minsize(700, 480)
+        self.geometry("820x560")
+        self.minsize(760, 520)
         self._build()
         self.muat_data()
 
     def _build(self):
         form = ttk.LabelFrame(self, text="Form Data Mahasiswa", padding=10)
         form.pack(fill="x", padx=12, pady=(12, 6))
-        self.var = {k: tk.StringVar() for k in ("nim", "nama", "jurusan", "ipk")}
-        for i, (k, label) in enumerate([("nim", "NIM"), ("nama", "Nama"), ("jurusan", "Jurusan"), ("ipk", "IPK")]):
+        self.var = {k: tk.StringVar() for k, _ in FIELDS}
+        for i, (k, label) in enumerate(FIELDS):
             ttk.Label(form, text=label).grid(row=i, column=0, sticky="w", pady=3)
             ttk.Entry(form, textvariable=self.var[k], width=45).grid(row=i, column=1, sticky="ew", padx=8, pady=3)
         form.columnconfigure(1, weight=1)
@@ -31,11 +33,11 @@ class MahasiswaApp(tk.Tk):
                           ("Bersihkan", self.bersihkan), ("Refresh", self.muat_data)]:
             ttk.Button(btns, text=text, command=cmd).pack(side="left", padx=4)
 
-        cols = ("nim", "nama", "jurusan", "ipk")
+        cols = [k for k, _ in FIELDS]
         self.tree = ttk.Treeview(self, columns=cols, show="headings", selectmode="browse")
-        for c, w in zip(cols, (110, 250, 220, 70)):
-            self.tree.heading(c, text=c.upper() if c in ("nim", "ipk") else c.capitalize())
-            self.tree.column(c, width=w)
+        for (k, label), w in zip(FIELDS, (110, 230, 200, 80, 70)):
+            self.tree.heading(k, text=label)
+            self.tree.column(k, width=w)
         sb = ttk.Scrollbar(self, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True, padx=(12, 0), pady=(0, 12))
@@ -45,11 +47,16 @@ class MahasiswaApp(tk.Tk):
     # ---------- helper ----------
     def _ambil_form(self) -> Mahasiswa:
         try:
-            ipk = float(self.var["ipk"].get().replace(",", ".")) if self.var["ipk"].get().strip() else -1
+            angkatan = int(self.var["angkatan"].get().strip())
+        except ValueError:
+            raise ValidationError("Angkatan harus berupa angka 4 digit, contoh 2024.")
+        try:
+            ipk_txt = self.var["ipk"].get().replace(",", ".").strip()
+            ipk = float(ipk_txt) if ipk_txt else -1
         except ValueError:
             raise ValidationError("IPK harus berupa angka.")
         return Mahasiswa(id=self.selected_id, nim=self.var["nim"].get(), nama=self.var["nama"].get(),
-                         jurusan=self.var["jurusan"].get(), ipk=ipk)
+                         jurusan=self.var["jurusan"].get(), angkatan=angkatan, ipk=ipk)
 
     def _jalankan(self, fn, sukses=None):
         try:
@@ -70,7 +77,8 @@ class MahasiswaApp(tk.Tk):
             return
         self.tree.delete(*self.tree.get_children())
         for m in data:
-            self.tree.insert("", "end", iid=str(m.id), values=(m.nim, m.nama, m.jurusan, f"{m.ipk:.2f}"))
+            self.tree.insert("", "end", iid=str(m.id),
+                             values=(m.nim, m.nama, m.jurusan, m.angkatan, f"{m.ipk:.2f}"))
 
     def tambah(self):
         self._jalankan(lambda: self.uc.tambah(self._ambil_form()), "Data berhasil ditambahkan.")
@@ -93,8 +101,8 @@ class MahasiswaApp(tk.Tk):
         if not sel:
             return
         self.selected_id = int(sel[0])
-        nim, nama, jurusan, ipk = self.tree.item(sel[0], "values")
-        for k, v in zip(("nim", "nama", "jurusan", "ipk"), (nim, nama, jurusan, ipk)):
+        values = self.tree.item(sel[0], "values")
+        for (k, _), v in zip(FIELDS, values):
             self.var[k].set(v)
 
     def bersihkan(self):

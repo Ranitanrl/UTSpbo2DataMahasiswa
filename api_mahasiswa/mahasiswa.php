@@ -19,10 +19,13 @@ $input  = json_decode(file_get_contents('php://input'), true) ?? [];
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 
 function validasi($in) {
-    foreach (['nim', 'nama', 'jurusan', 'ipk'] as $f) {
+    foreach (['nim', 'nama', 'jurusan', 'angkatan', 'ipk'] as $f) {
         if (!isset($in[$f]) || trim((string)$in[$f]) === '') {
             respond(422, false, "Field '$f' tidak boleh kosong");
         }
+    }
+    if (!preg_match('/^\d{4}$/', trim((string)$in['angkatan']))) {
+        respond(422, false, 'Angkatan harus 4 digit tahun, contoh 2024');
     }
     if (!is_numeric($in['ipk']) || $in['ipk'] < 0 || $in['ipk'] > 4) {
         respond(422, false, 'IPK harus angka 0.00 - 4.00');
@@ -44,16 +47,16 @@ try {
 
         case 'POST':
             validasi($input);
-            $st = $pdo->prepare('INSERT INTO mahasiswa (nim, nama, jurusan, ipk) VALUES (?,?,?,?)');
-            $st->execute([trim($input['nim']), trim($input['nama']), trim($input['jurusan']), $input['ipk']]);
+            $st = $pdo->prepare('INSERT INTO mahasiswa (nim, nama, jurusan, angkatan, ipk) VALUES (?,?,?,?,?)');
+            $st->execute([trim($input['nim']), trim($input['nama']), trim($input['jurusan']), (int)$input['angkatan'], $input['ipk']]);
             respond(201, true, 'Data berhasil ditambahkan', ['id' => (int)$pdo->lastInsertId()]);
 
         case 'PUT':
         case 'PATCH':
             if (!$id) respond(400, false, 'Parameter id wajib diisi');
             validasi($input);
-            $st = $pdo->prepare('UPDATE mahasiswa SET nim=?, nama=?, jurusan=?, ipk=? WHERE id=?');
-            $st->execute([trim($input['nim']), trim($input['nama']), trim($input['jurusan']), $input['ipk'], $id]);
+            $st = $pdo->prepare('UPDATE mahasiswa SET nim=?, nama=?, jurusan=?, angkatan=?, ipk=? WHERE id=?');
+            $st->execute([trim($input['nim']), trim($input['nama']), trim($input['jurusan']), (int)$input['angkatan'], $input['ipk'], $id]);
             respond(200, true, 'Data berhasil diubah');
 
         case 'DELETE':

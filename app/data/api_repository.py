@@ -35,8 +35,8 @@ class ApiMahasiswaRepository(MahasiswaRepository):
 
     def get_all(self) -> List[Mahasiswa]:
         data = self._request("GET") or []
-        return [Mahasiswa(id=int(d["id"]), nim=d["nim"], nama=d["nama"],
-                          jurusan=d["jurusan"], ipk=float(d["ipk"])) for d in data]
+        return [Mahasiswa(id=int(d["id"]), nim=d["nim"], nama=d["nama"], jurusan=d["jurusan"],
+                          angkatan=int(d["angkatan"]), ipk=float(d["ipk"])) for d in data]
 
     def create(self, mhs: Mahasiswa) -> None:
         self._request("POST", payload=self._payload(mhs))
@@ -49,4 +49,4 @@ class ApiMahasiswaRepository(MahasiswaRepository):
 
     @staticmethod
     def _payload(m: Mahasiswa) -> dict:
-        return {"nim": m.nim, "nama": m.nama, "jurusan": m.jurusan, "ipk": m.ipk}
+        return {"nim": m.nim, "nama": m.nama, "jurusan": m.jurusan, "angkatan": m.angkatan, "ipk": m.ipk}

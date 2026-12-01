@@ -9,6 +9,7 @@ class Mahasiswa:
     nim: str
     nama: str
     jurusan: str
+    angkatan: int
     ipk: float
     id: Optional[int] = None
 
