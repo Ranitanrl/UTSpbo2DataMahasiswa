@@ -5,8 +5,8 @@ Aplikasi Desktop Python GUI (Tkinter) CRUD Data Mahasiswa (NIM, Nama, Jurusan, I
 yang terhubung ke REST API PHP + MySQL (Laragon), dengan Clean Architecture.
 
 ## Screenshot
-(<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/74546b2c-3432-473a-a499-e678c60f646a" />
-)
+<img width="1920" height="1080" alt="Screenshot (127)" src="https://github.com/user-attachments/assets/3013458a-9536-4e20-a86c-0755652dba36" />
+
 
 ## Struktur Clean Architecture
 ```
